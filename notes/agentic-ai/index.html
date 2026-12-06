@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Code-free study notes for all 31 videos in Andrew Ng’s Agentic AI course at DeepLearning.AI, with examples, module transcripts, and links to each lesson.">
+  <title>Agentic AI · Course notes</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #1e302c;
+  --body: #293b37;
+  --muted: #50645d;
+  --accent: #18564a;
+  --rule: #d9e1d9;
+  --pale: #eff5ef;
+  --paper: #fdfdf9;
+  --serif: "STIX Two Text", "Iowan Old Style", Georgia, serif;
+  --sans: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--body);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .19em; }
+a:hover { color: #082f28; text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #a65317; outline-offset: 4px; border-radius: 2px; }
+:where(h1, h2, h3, main)[id] { scroll-margin-top: 1.2rem; }
+.skip { position: absolute; inset: -10rem auto auto .7rem; padding: .7rem 1rem; background: var(--ink); color: white; z-index: 3; }
+.skip:focus { top: .5rem; color: white; }
+.site-bar { border-bottom: 1px solid var(--rule); background: #fff; }
+.site-bar-inner, footer > div { max-width: 74rem; padding: 0 2.5rem; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-bar-inner { min-height: 4.3rem; }
+.site-owner { font-size: 1.06rem; font-weight: 700; text-decoration: none; color: var(--ink); }
+.site-bar nav { display: flex; align-items: center; gap: 1.3rem; font-size: .88rem; font-weight: 550; }
+.markdown-link { padding: .43rem .76rem; border: 1px solid #9caf9f; border-radius: .25rem; text-decoration: none; }
+.markdown-link:hover { background: var(--pale); }
+.layout { max-width: 74rem; margin: auto; padding: 3.6rem 2.5rem 5rem; display: grid; grid-template-columns: 13.4rem minmax(0, 1fr); gap: clamp(2rem, 5.5vw, 5.4rem); align-items: start; }
+.contents { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow: auto; padding: .35rem 1.05rem .7rem 0; scrollbar-width: thin; font-size: .9rem; }
+.contents > p { margin: 0 0 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.contents .bookend, .contents summary { display: block; padding: .62rem .12rem; color: var(--ink); }
+.contents .bookend { font-weight: 600; }
+.contents details { border-block-start: 1px solid var(--rule); }
+.contents details:last-of-type { border-block-end: 1px solid var(--rule); }
+summary { cursor: pointer; }
+.contents summary { font-weight: 550; list-style: none; padding-right: 1.1rem; position: relative; }
+.contents summary::-webkit-details-marker { display: none; }
+.contents summary::after { content: "+"; position: absolute; right: .06rem; top: .62rem; color: var(--accent); }
+.contents details[open] > summary::after { content: "−"; }
+.contents ul, .mobile-menu ul { list-style: none; padding: 0; margin: 0 0 .7rem; }
+.contents li a { display: block; margin-left: .2rem; padding: .28rem .15rem .3rem .65rem; border-left: 2px solid var(--rule); font-size: .82rem; line-height: 1.45; text-decoration: none; }
+.contents li a:hover { text-decoration: underline; border-color: var(--accent); }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 48rem; }
+article { font-size: 1.06rem; line-height: 1.72; }
+.intro { padding: 0 0 1.55rem; }
+article h1, article h2, article h3 { color: var(--ink); text-wrap: pretty; }
+article h1, article h2 { font-family: var(--serif); font-weight: 500; }
+article h1 { margin: -.25rem 0 .75rem; font-size: clamp(3.1rem, 6.6vw, 5.3rem); line-height: 1.03; letter-spacing: -.055em; }
+.intro p { max-width: 66ch; color: #405751; font-size: 1.12rem; line-height: 1.65; margin: 0; }
+article p { margin: .78rem 0; }
+article strong { font-weight: 680; }
+article h2 { margin: 0 0 .85rem; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -.035em; }
+article h3 { font-family: var(--sans); margin: 0 0 .5rem; font-weight: 680; font-size: clamp(1.2rem, 2.25vw, 1.46rem); line-height: 1.32; letter-spacing: -.023em; }
+.course-map { border-top: 2px solid var(--ink); margin: .3rem 0 0; padding: 1.1rem 0 0; }
+.course-map h2 { font-size: 1.7rem; }
+.course-map > p { font-size: .88rem; line-height: 1.6; color: var(--muted); }
+.course-list { padding: 0; margin: 0 0 .8rem; list-style: none; }
+.course-list li { border-top: 1px solid var(--rule); }
+.course-list li:last-child { border-bottom: 1px solid var(--rule); }
+.course-list a { display: grid; grid-template-columns: minmax(0, 1fr) 4.3rem; gap: .15rem 1rem; align-items: start; padding: .64rem .2rem; text-decoration: none; }
+.course-list a:hover .map-title { text-decoration: underline; }
+.map-title { grid-column: 1; font-size: .96rem; font-weight: 650; }
+.map-question { grid-column: 1; color: var(--muted); font-size: .86rem; line-height: 1.4; }
+.map-count { grid-area: 1 / 2 / 3 / 3; justify-self: end; align-self: center; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.module, .reference { margin: 3.1rem 0 0; padding: 1.6rem 0 0; border-top: 2px solid var(--ink); }
+.module-label { display: block; font-size: .78rem; font-family: var(--sans); color: var(--accent); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 .7rem; }
+.module > p { max-width: 66ch; font-family: var(--serif); font-size: 1.28rem; line-height: 1.5; color: #405751; }
+.lesson { padding: 1.55rem 0 .8rem; }
+.lesson + .lesson { border-top: 1px solid var(--rule); }
+.lesson-number { color: var(--accent); font-size: .84em; letter-spacing: 0; margin-right: .3em; font-variant-numeric: tabular-nums; }
+.video-link { font-size: .86em; font-weight: 600; white-space: nowrap; }
+.practice { background: var(--pale); border-left: 3px solid #517b68; padding: .8rem 1.15rem; margin: .6rem 0; font-size: .96rem; }
+.practice p { margin: 0; }
+.return-link { display: inline-block; font-size: .82rem; margin-top: .55rem; }
+.table-container { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .65rem .72rem; border-bottom: 1px solid var(--rule); }
+th { background: var(--pale); font-size: .88rem; }
+td:first-child { font-weight: 560; }
+footer { border-top: 1px solid var(--rule); font-size: .85rem; }
+footer > div { min-height: 4rem; }
+@media (max-width: 850px) {
+  .layout { display: block; padding: 1.15rem max(1.3rem, 5vw) 3rem; }
+  main { margin: auto; }
+  .contents { display: none; }
+  .mobile-menu { display: block; margin: 0 0 1.6rem; font-size: .94rem; color: var(--accent); }
+  .mobile-menu summary { padding: .45rem 0; font-weight: 600; }
+  .mobile-menu a { display: block; padding: .35rem .9rem; }
+  .site-bar-inner, footer > div { padding: 0 max(1.3rem, 5vw); }
+}
+@media (max-width: 520px) {
+  .site-bar-inner { min-height: 3.6rem; }
+  .site-bar nav { gap: .8rem; font-size: .78rem; }
+  .markdown-link { padding: .35rem .45rem; }
+  article { font-size: 1rem; line-height: 1.65; }
+  .intro p { font-size: 1rem; }
+  .module > p { font-size: 1.15rem; }
+  .module, .reference { margin-top: 2.4rem; }
+  .lesson { padding: 1.25rem 0 .6rem; }
+  table { font-size: .84rem; }
+  th, td { padding: .48rem .4rem; overflow-wrap: anywhere; }
+}
+@media print {
+  :root { background: #fff; color: #111; }
+  .site-bar, .contents, .mobile-menu, .skip, .return-link, footer { display: none; }
+  .layout, main { display: block; margin: 0; padding: 0; max-width: none; }
+  article { font-size: 10.5pt; line-height: 1.5; }
+  article h1 { font-size: 29pt; }
+  article h2 { font-size: 20pt; }
+  article h3 { font-size: 13pt; }
+  .module { break-before: page; }
+  h1, h2, h3, thead { break-after: avoid; }
+  .table-container { overflow: visible; }
+  .lesson { padding: .55rem 0; }
+  a { color: #222; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#reading">Skip to notes</a>
+  <header class="site-bar">
+    <div class="site-bar-inner">
+      <a class="site-owner" href="/">Indra Kumar</a>
+      <nav aria-label="Course resources">
+        <a href="https://www.deeplearning.ai/courses/agentic-ai/">Original course</a>
+        <a class="markdown-link" href="https://github.com/sincerelyindra/sincerelyindra.github.io/blob/main/notes/agentic-ai/README.md">View Markdown</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="contents" aria-label="Study notes contents">
+      <p>Contents</p>
+      <a class="bookend" href="#course-map">Course map</a>
+      <details><summary>1. Agentic workflows</summary><ul><li><a href="#module-1-introduction-to-agentic-workflows">Module overview</a></li><li><a href="#11-welcome">1.1 Welcome</a></li><li><a href="#12-what-makes-a-workflow-agentic">1.2 What makes a workflow agentic?</a></li><li><a href="#13-degrees-of-autonomy">1.3 Degrees of autonomy</a></li><li><a href="#14-why-use-several-steps">1.4 Why use several steps?</a></li><li><a href="#15-how-applications-differ-in-difficulty">1.5 How applications differ in difficulty</a></li><li><a href="#16-breaking-a-task-into-workable-steps">1.6 Breaking a task into workable steps</a></li><li><a href="#17-evaluating-the-result">1.7 Evaluating the result</a></li><li><a href="#18-four-recurring-design-patterns">1.8 Four recurring design patterns</a></li></ul></details>
+<details><summary>2. Reflection</summary><ul><li><a href="#module-2-reflection-design-pattern">Module overview</a></li><li><a href="#21-giving-a-draft-a-second-pass">2.1 Giving a draft a second pass</a></li><li><a href="#22-when-direct-generation-is-enough">2.2 When direct generation is enough</a></li><li><a href="#23-reviewing-the-chart-the-reader-sees">2.3 Reviewing the chart the reader sees</a></li><li><a href="#24-measuring-the-benefit-of-reflection">2.4 Measuring the benefit of reflection</a></li><li><a href="#25-bringing-outside-evidence-into-the-review">2.5 Bringing outside evidence into the review</a></li></ul></details>
+<details><summary>3. Tool use</summary><ul><li><a href="#module-3-tool-use">Module overview</a></li><li><a href="#31-what-a-tool-adds">3.1 What a tool adds</a></li><li><a href="#32-from-a-model-request-to-a-real-result">3.2 From a model request to a real result</a></li><li><a href="#33-describing-tools-so-the-model-can-use-them">3.3 Describing tools so the model can use them</a></li><li><a href="#34-code-execution-as-a-general-purpose-tool">3.4 Code execution as a general-purpose tool</a></li><li><a href="#35-model-context-protocol-mcp">3.5 Model Context Protocol (MCP)</a></li></ul></details>
+<details><summary>4. Evaluation and improvement</summary><ul><li><a href="#module-4-practical-tips-for-building-agentic-ai">Module overview</a></li><li><a href="#41-designing-evaluations">4.1 Designing evaluations</a></li><li><a href="#42-finding-the-step-worth-fixing">4.2 Finding the step worth fixing</a></li><li><a href="#43-applying-error-analysis-to-invoices-and-email">4.3 Applying error analysis to invoices and email</a></li><li><a href="#44-testing-one-component-at-a-time">4.4 Testing one component at a time</a></li><li><a href="#45-matching-a-fix-to-the-failure">4.5 Matching a fix to the failure</a></li><li><a href="#46-reducing-waiting-time-and-cost">4.6 Reducing waiting time and cost</a></li><li><a href="#47-a-development-process-you-can-repeat">4.7 A development process you can repeat</a></li></ul></details>
+<details><summary>5. Planning and agent teams</summary><ul><li><a href="#module-5-patterns-for-highly-autonomous-agents">Module overview</a></li><li><a href="#51-planning-a-workflow">5.1 Planning a workflow</a></li><li><a href="#52-making-a-plan-executable">5.2 Making a plan executable</a></li><li><a href="#53-expressing-a-plan-as-a-computation">5.3 Expressing a plan as a computation</a></li><li><a href="#54-dividing-work-among-agents">5.4 Dividing work among agents</a></li><li><a href="#55-choosing-who-communicates-with-whom">5.5 Choosing who communicates with whom</a></li><li><a href="#56-conclusion">5.6 Conclusion</a></li></ul></details>
+      <a class="bookend" href="#sources">Sources</a>
+    </nav>
+    <main id="reading" tabindex="-1">
+      <details class="mobile-menu">
+        <summary>Jump to a module</summary>
+        <ul><li><a href="#module-1-introduction-to-agentic-workflows">1. Agentic workflows</a></li><li><a href="#module-2-reflection-design-pattern">2. Reflection</a></li><li><a href="#module-3-tool-use">3. Tool use</a></li><li><a href="#module-4-practical-tips-for-building-agentic-ai">4. Evaluation and improvement</a></li><li><a href="#module-5-patterns-for-highly-autonomous-agents">5. Planning and agent teams</a></li><li><a href="#sources">Sources</a></li></ul>
+      </details>
+      <article><header class="intro"><h1 id="agentic-ai">Agentic AI</h1>
+<p>Study notes for Andrew Ng’s course at DeepLearning.AI. The course develops a research assistant in stages. It starts by drafting an essay, gains tools for gathering evidence, and eventually coordinates a researcher, a writer, and an editor. Following a report from question to finished draft makes it easier to see what each capability adds.</p>
+</header>
+<section class="course-map" aria-labelledby="course-map"><h2 id="course-map">Course map</h2>
+<ol class="course-list" role="list"><li><a href="#module-1-introduction-to-agentic-workflows"><span class="map-title">1. Introduction to agentic workflows</span><span class="map-question">Which decisions can you specify in advance?</span><span class="map-count">8 videos</span></a></li><li><a href="#module-2-reflection-design-pattern"><span class="map-title">2. Reflection</span><span class="map-question">What information would help a reviewer improve this draft?</span><span class="map-count">5 videos</span></a></li><li><a href="#module-3-tool-use"><span class="map-title">3. Tool use</span><span class="map-question">How does the model get current facts or ask the application to act?</span><span class="map-count">5 videos</span></a></li><li><a href="#module-4-practical-tips-for-building-agentic-ai"><span class="map-title">4. Building and improving a workflow</span><span class="map-question">Where did a bad result first go wrong, and how will you measure a fix?</span><span class="map-count">7 videos</span></a></li><li><a href="#module-5-patterns-for-highly-autonomous-agents"><span class="map-title">5. Planning and multi-agent systems</span><span class="map-question">Who decides the next step, and what does the next agent need to know?</span><span class="map-count">6 videos</span></a></li></ol><p>Each numbered section corresponds to one video in course order. The practice notes cover the labs, quizzes, and readings in each module. <a href="https://www.deeplearning.ai/courses/agentic-ai/">Official course outline</a> · <a href="#sources">Transcript and course sources</a></p>
+</section>
+<section class="module" aria-labelledby="module-1-introduction-to-agentic-workflows"><h2 id="module-1-introduction-to-agentic-workflows"><span class="module-label">Module 1.</span> <span>Introduction to agentic workflows</span></h2>
+<p>Suppose a customer emails, “Where’s my order?” Writing a courteous reply is one task. Discovering which order they mean and checking whether it shipped are two others. An agentic workflow gives those tasks separate steps, with information passing between them. The design question is how much of that sequence you can settle in advance.</p>
+<section class="lesson" aria-labelledby="11-welcome"><h3 id="11-welcome"><span class="lesson-number">1.1</span> <span>Welcome</span></h3>
+<p>Ng opens with applications that require several kinds of work, including customer support and research. A fluent model can write a convincing paragraph about an order. A useful support system also needs the right customer record and an accurate delivery status. That gap explains the emphasis on development habits throughout the course. Examine real results, find specific failures, and decide how to tell whether a change helped. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/pu5xbv/welcome%21" class="video-link" aria-label="Watch video 1.1 on DeepLearning.AI — Welcome">Video 1.1</a></p>
+</section><section class="lesson" aria-labelledby="12-what-makes-a-workflow-agentic"><h3 id="12-what-makes-a-workflow-agentic"><span class="lesson-number">1.2</span> <span>What makes a workflow agentic?</span></h3>
+<p>A <strong>large language model (LLM)</strong> can draft, interpret, or revise text. In an agentic workflow, an application uses a model across a sequence of steps, alongside ordinary software and sometimes a human reviewer. An early result becomes input for the next decision. An outline can expose an unanswered question, a search can supply evidence, and an editor can send a draft back for revision.</p>
+<p>The course’s research agent demonstrates this with a question about starting a rocket company. The important intermediate products are the search results, selected evidence, outline, and draft. Each gives the next step something concrete to work with. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/nae3i1/what-is-agentic-ai%3F" class="video-link" aria-label="Watch video 1.2 on DeepLearning.AI — What makes a workflow agentic?">Video 1.2</a></p>
+</section><section class="lesson" aria-labelledby="13-degrees-of-autonomy"><h3 id="13-degrees-of-autonomy"><span class="lesson-number">1.3</span> <span>Degrees of autonomy</span></h3>
+<p><strong>Autonomy</strong> describes which decisions the developer delegates. A research workflow might always run a web search before drafting. It gains some autonomy if it can choose between news, research papers, and general websites. It gains more if it can decide that the first search was inadequate, change direction, and search again.</p>
+<p>These designs offer different amounts of control. For a routine invoice, a known sequence is easy to test. For an unfamiliar research question, choosing sources as evidence emerges can be valuable, although two runs may follow different paths. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/zqs9ty/degrees-of-autonomy" class="video-link" aria-label="Watch video 1.3 on DeepLearning.AI — Degrees of autonomy">Video 1.3</a></p>
+</section><section class="lesson" aria-labelledby="14-why-use-several-steps"><h3 id="14-why-use-several-steps"><span class="lesson-number">1.4</span> <span>Why use several steps?</span></h3>
+<p>Separate steps can improve quality, save waiting time, and make components easier to replace. The lecture uses <strong>HumanEval</strong>, a benchmark for programming tasks, to illustrate quality. An older model inside an iterative workflow could outperform a newer model answering directly in that particular comparison. That result gives a reason to test workflow design as well as model choice.</p>
+<p>A research agent illustrates the other benefits. Once it has several independent articles to fetch, it can retrieve them at the same time. If it consistently finds poor sources, the developer can change the search service and keep the writing stage. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/k2vehc/benefits-of-agentic-ai" class="video-link" aria-label="Watch video 1.4 on DeepLearning.AI — Why use several steps?">Video 1.4</a></p>
+</section><section class="lesson" aria-labelledby="15-how-applications-differ-in-difficulty"><h3 id="15-how-applications-differ-in-difficulty"><span class="lesson-number">1.5</span> <span>How applications differ in difficulty</span></h3>
+<p>An invoice processor follows a fairly stable route. It reads a document, decides whether it is an invoice, extracts fields such as supplier and due date, and records them. An order-status assistant adds a lookup. A general retail assistant faces more possible paths because a question about availability needs different information from a return request.</p>
+<p>Ng also demonstrates a browser agent looking for a flight. Here the system must interpret what is on the screen before choosing its next action. A useful way to estimate difficulty is to ask how many decisions depend on something the system will only discover while working. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/bvuwkr/agentic-ai-applications" class="video-link" aria-label="Watch video 1.5 on DeepLearning.AI — How applications differ in difficulty">Video 1.5</a></p>
+</section><section class="lesson" aria-labelledby="16-breaking-a-task-into-workable-steps"><h3 id="16-breaking-a-task-into-workable-steps"><span class="lesson-number">1.6</span> <span>Breaking a task into workable steps</span></h3>
+<p>Describe how a person would do the job, then name the input and output of each step. For an order inquiry, that might mean extracting an order number, retrieving the corresponding record, and composing a reply from the record. The lookup belongs to a database tool. Interpreting an informal email is a good candidate for a language model. If the inquiry arrives as a voice message, a speech-recognition model can supply the transcript.</p>
+<p>Try this test on any vague instruction. If “write the report” keeps producing a disjointed answer, divide it into drafting, checking the argument, and revising. If a step requires information the system never receives, identify where that information will come from. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/moivygo8/task-decomposition:-identifying-the-steps-in-a-workflow" class="video-link" aria-label="Watch video 1.6 on DeepLearning.AI — Breaking a task into workable steps">Video 1.6</a></p>
+</section><section class="lesson" aria-labelledby="17-evaluating-the-result"><h3 id="17-evaluating-the-result"><span class="lesson-number">1.7</span> <span>Evaluating the result</span></h3>
+<p>An <strong>evaluation</strong>, or <strong>eval</strong>, is a repeatable check on work you care about. Read early outputs before choosing what to measure. If support emails unexpectedly name a competitor, you can count how often that happens on a fixed set of requests. If the concern is the quality of a research report, a reviewer needs criteria for what a good report contains.</p>
+<p>An <strong>end-to-end</strong> check examines the final answer. A <strong>component</strong> check examines one step, such as whether the correct order was found. The sequence of intermediate results is the <strong>trace</strong>. Reading it can explain why an otherwise polished answer failed. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/46yh5j/evaluation-agentic-ai-%28evals%29" class="video-link" aria-label="Watch video 1.7 on DeepLearning.AI — Evaluating the result">Video 1.7</a></p>
+</section><section class="lesson" aria-labelledby="18-four-recurring-design-patterns"><h3 id="18-four-recurring-design-patterns"><span class="lesson-number">1.8</span> <span>Four recurring design patterns</span></h3>
+<div class="table-container"><table>
+<thead>
+<tr class="header">
+<th scope="col">Pattern</th>
+<th scope="col">Decision it helps with</th>
+<th scope="col">Example in a research report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reflection</td>
+<td>What should change in this draft?</td>
+<td>An editor identifies a conclusion that the evidence does not support.</td>
+</tr>
+<tr class="even">
+<td>Tool use</td>
+<td>What outside information or action is needed?</td>
+<td>A search tool retrieves a paper the model has never seen.</td>
+</tr>
+<tr class="odd">
+<td>Planning</td>
+<td>Which steps will answer this particular question?</td>
+<td>The agent decides to compare two studies before writing.</td>
+</tr>
+<tr class="even">
+<td>Multi-agent collaboration</td>
+<td>Who should handle each part, and what should they pass on?</td>
+<td>A researcher hands source notes to a writer, who sends a draft to an editor.</td>
+</tr>
+</tbody>
+</table>
+</div><p>A single workflow can use all four. Reflection and tool use are easy to recognize in the example above. Planning enters when the model chooses a route, and collaboration enters when roles have distinct responsibilities. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/rm9bg7/agentic-design-patterns" class="video-link" aria-label="Watch video 1.8 on DeepLearning.AI — Four recurring design patterns">Video 1.8</a></p>
+</section><aside class="practice" aria-label="Module activities"><p><strong>Practice and readings.</strong> The optional setup reading prepares a local environment for the ungraded labs. In <em>Try the research agent</em>, follow one question through to a finished report and look for the point where sources were selected. The module also includes a quiz and a reading that introduces the learner forum. <a href="https://github.com/https-deeplearning-ai/agentic-ai-public">Course research agent</a> · <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-01/?tab=insights">Module 1 transcript</a></p>
+</aside><a href="#course-map" class="return-link">Back to course map ↑</a></section>
+<section class="module" aria-labelledby="module-2-reflection-design-pattern"><h2 id="module-2-reflection-design-pattern"><span class="module-label">Module 2.</span> <span>Reflection design pattern</span></h2>
+<p>An editor can improve a draft more easily when given a precise question. “Can the reader compare the two years?” is more actionable than “Make the chart better.” This module follows a review from the first draft through revision, then asks whether the second pass earned its cost.</p>
+<section class="lesson" aria-labelledby="21-giving-a-draft-a-second-pass"><h3 id="21-giving-a-draft-a-second-pass"><span class="lesson-number">2.1</span> <span>Giving a draft a second pass</span></h3>
+<p><strong>Reflection</strong> gives a model its earlier output and asks it to inspect and improve it. For an email, the writer can focus on answering the customer, then a second pass can check the tone and any promises the message makes. The same model can do both jobs with different instructions. A different reviewer can be useful when the task calls for a skill such as visual inspection.</p>
+<p>Keep the original request alongside the draft. Otherwise a review might polish a sentence and miss that the customer’s main question was never answered. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/shknq1/reflection-to-improve-outputs-of-a-task" class="video-link" aria-label="Watch video 2.1 on DeepLearning.AI — Giving a draft a second pass">Video 2.1</a></p>
+</section><section class="lesson" aria-labelledby="22-when-direct-generation-is-enough"><h3 id="22-when-direct-generation-is-enough"><span class="lesson-number">2.2</span> <span>When direct generation is enough</span></h3>
+<p>A direct request produces an answer in one pass. <strong>Zero-shot</strong> means the prompt supplies no worked examples. <strong>Few-shot</strong> means it includes examples of the desired behavior. Those terms describe what goes into a prompt. Reflection describes what happens after an initial answer exists.</p>
+<p>The lecture’s suggested domain names make the distinction tangible. Generating names and judging how easily someone could pronounce each one are different jobs. Set criteria for the reviewer, such as pronunciation and unintended meanings. Compare the result with the first attempt before deciding whether this extra pass is worthwhile. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/uz37v2/why-not-just-direct-generation%3F" class="video-link" aria-label="Watch video 2.2 on DeepLearning.AI — When direct generation is enough">Video 2.2</a></p>
+</section><section class="lesson" aria-labelledby="23-reviewing-the-chart-the-reader-sees"><h3 id="23-reviewing-the-chart-the-reader-sees"><span class="lesson-number">2.3</span> <span>Reviewing the chart the reader sees</span></h3>
+<p>The chart task compares first-quarter coffee sales in 2024 and 2025. The initial stacked bars made the year-to-year comparison awkward. A <strong>multimodal</strong> reviewer, a model that can inspect images as well as text, received the rendered chart along with the instructions that produced it. The revision separated the years so the viewer could compare them more readily.</p>
+<p>Try reading such a chart as a customer would. Can you tell which series represents each year? Can you see the larger value at a glance, or do you have to estimate the length of a segment halfway up a bar? The finished picture reveals problems that a description of the intended chart can miss. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/moivym/chart-generation-workflow" class="video-link" aria-label="Watch video 2.3 on DeepLearning.AI — Reviewing the chart the reader sees">Video 2.3</a></p>
+</section><section class="lesson" aria-labelledby="24-measuring-the-benefit-of-reflection"><h3 id="24-measuring-the-benefit-of-reflection"><span class="lesson-number">2.4</span> <span>Measuring the benefit of reflection</span></h3>
+<p>Compare the original and revised approaches on the <strong>same requests</strong>. For database questions, write down the expected answers and check the result returned by each query. Different queries can produce the same correct answer. For charts, several designs may be equally defensible, so a single reference image would be a poor answer key.</p>
+<p>Use a <strong>rubric</strong>, a set of explicit checks. Can the reader identify the units? Are the series distinguishable? Does the chart answer the comparison that was requested? A model can apply these checks as an <strong>LLM judge</strong>. A series of yes-or-no judgments is easier to inspect than a vague score out of five. Check a sample of the grader’s decisions yourself, then decide whether the quality gain justifies another model call. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/vtzr25/evaluating-the-impact-of-reflection" class="video-link" aria-label="Watch video 2.4 on DeepLearning.AI — Measuring the benefit of reflection">Video 2.4</a></p>
+</section><section class="lesson" aria-labelledby="25-bringing-outside-evidence-into-the-review"><h3 id="25-bringing-outside-evidence-into-the-review"><span class="lesson-number">2.5</span> <span>Bringing outside evidence into the review</span></h3>
+<p>A reviewer can miss the same thing the writer missed. <strong>External feedback</strong> supplies a new observation. A word counter can report how far a caption exceeds its limit. A trusted reference can settle a disputed date. A database can report what happened when it tried to run a proposed query.</p>
+<p>The choice of feedback matters. A query can run successfully and still return the wrong month’s sales. The execution result helps diagnose one kind of failure. A known answer or a check on the selected dates helps diagnose the other. When further prompt edits stop helping, look for an observation that would let a reviewer catch the remaining error. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/txqmf0/using-external-feedback" class="video-link" aria-label="Watch video 2.5 on DeepLearning.AI — Bringing outside evidence into the review">Video 2.5</a></p>
+</section><aside class="practice" aria-label="Module activities"><p><strong>Practice and assessment.</strong> The chart lab applies visual critique to a first draft. The SQL lab uses reflection on questions answered from a database. SQL is the language used to request data from relational databases. The graded writing lab develops a draft, critique, and revision cycle for an essay, the first stage of the research agent. The module also includes a quiz. <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-02/?tab=insights">Module 2 transcript</a></p>
+</aside><a href="#course-map" class="return-link">Back to course map ↑</a></section>
+<section class="module" aria-labelledby="module-3-tool-use"><h2 id="module-3-tool-use"><span class="module-label">Module 3.</span> <span>Tool use</span></h2>
+<p>A model can explain how time zones work. To answer “What time is it in Auckland right now?” it needs a clock. Tool use connects the language part of a request to a source of facts or a service that can carry out an action.</p>
+<section class="lesson" aria-labelledby="31-what-a-tool-adds"><h3 id="31-what-a-tool-adds"><span class="lesson-number">3.1</span> <span>What a tool adds</span></h3>
+<p>A <strong>tool</strong> is an operation the application makes available to the model. It can retrieve information, perform a calculation, or change something outside the conversation. Many tools use a service’s <strong>application programming interface (API)</strong>, the operations it offers to other software. A calendar assistant might check availability for a proposed time and only then ask the calendar service to create an event. A question about the wording of an invitation may need neither tool.</p>
+<p>There are two decisions here. The developer selects the tools the assistant is allowed to use. Within that set, the model can decide which tool fits the request and whether it needs another result before answering. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/3s0czq/what-are-tools%3F" class="video-link" aria-label="Watch video 3.1 on DeepLearning.AI — What a tool adds">Video 3.1</a></p>
+</section><section class="lesson" aria-labelledby="32-from-a-model-request-to-a-real-result"><h3 id="32-from-a-model-request-to-a-real-result"><span class="lesson-number">3.2</span> <span>From a model request to a real result</span></h3>
+<p>Follow the Auckland question through one exchange. The model identifies the clock tool and supplies the time zone. The application recognizes the request, calls the clock, and sends the returned time back into the conversation. The model can then present that observation in a friendly sentence.</p>
+<p><strong>Arguments</strong> are the inputs to a tool, such as the time zone. The <strong>result</strong> is what the tool actually returned. Keeping the request and result separate makes a failed lookup visible. A message asking a calendar service to create an event is evidence of an attempt. The service’s response tells you whether it succeeded. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/79cpry/creating-a-tool" class="video-link" aria-label="Watch video 3.2 on DeepLearning.AI — From a model request to a real result">Video 3.2</a></p>
+</section><section class="lesson" aria-labelledby="33-describing-tools-so-the-model-can-use-them"><h3 id="33-describing-tools-so-the-model-can-use-them"><span class="lesson-number">3.3</span> <span>Describing tools so the model can use them</span></h3>
+<p>A <strong>schema</strong> is a structured description of an operation. The tool name identifies it, a description explains when to use it, and its parameters say which inputs it accepts. “Time zone” is more useful when the description explains the expected format. A model that understands the request can still make an unusable call if the input is ambiguous.</p>
+<p>The lecture uses the aisuite library to build these descriptions from function documentation and manage repeated requests for tools. A turn limit bounds the exchange. Whether the application manages the steps itself or a library handles them, each returned observation must reach the model before it can inform the answer. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/154qpw/tool-syntax" class="video-link" aria-label="Watch video 3.3 on DeepLearning.AI — Describing tools so the model can use them">Video 3.3</a></p>
+</section><section class="lesson" aria-labelledby="34-code-execution-as-a-general-purpose-tool"><h3 id="34-code-execution-as-a-general-purpose-tool"><span class="lesson-number">3.4</span> <span>Code execution as a general-purpose tool</span></h3>
+<p>A calculator with one operation per button illustrates a design limit. Every new kind of calculation could require another tool. An execution tool gives the model a more flexible option. It can describe a computation in a programming language and ask a separate runtime to carry it out, then use the result in its answer.</p>
+<p>That flexibility changes what the application is allowing. A narrow calculator only performs its advertised calculation. A general runtime can potentially reach files or other services. The lecture introduces a <strong>sandbox</strong>, an isolated environment that restricts what the generated computation can access. The design should match the access needed for the task. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/a4gs14/code-execution" class="video-link" aria-label="Watch video 3.4 on DeepLearning.AI — Code execution as a general-purpose tool">Video 3.4</a></p>
+</section><section class="lesson" aria-labelledby="35-model-context-protocol-mcp"><h3 id="35-model-context-protocol-mcp"><span class="lesson-number">3.5</span> <span>Model Context Protocol (MCP)</span></h3>
+<p><strong>MCP</strong> gives applications and external services a common way to describe and access capabilities. An AI application acts as a <strong>host</strong>. Its <strong>client</strong> connects to a <strong>server</strong>, which can offer tools or expose resources such as documents. An application can discover which tools a connected server offers and what inputs each expects. This helps developers reuse a service’s integration across assistants.</p>
+<p>Consider an assistant answering questions about changes proposed to a GitHub repository. A server can offer an operation for listing those proposals, called pull requests. The assistant can use the returned list as evidence. What it can retrieve depends on what the server exposes and what its connection is permitted to access. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/x7jowg/mcp" class="video-link" aria-label="Watch video 3.5 on DeepLearning.AI — Model Context Protocol (MCP)">Video 3.5</a> · <a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP architecture</a></p>
+</section><aside class="practice" aria-label="Module activities"><p><strong>Practice and assessment.</strong> One lab turns ordinary functions into model-facing tools. The email-assistant lab combines tools to handle a mailbox request. The graded research lab adds web and academic-paper search to the writing workflow, then reviews and formats the report. The module quiz covers tool use. <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-03/?tab=insights">Module 3 transcript</a></p>
+</aside><a href="#course-map" class="return-link">Back to course map ↑</a></section>
+<section class="module" aria-labelledby="module-4-practical-tips-for-building-agentic-ai"><h2 id="module-4-practical-tips-for-building-agentic-ai"><span class="module-label">Module 4.</span> <span>Practical tips for building agentic AI</span></h2>
+<p>Suppose a research report omits the most important paper on its topic. Making the writer more eloquent might hide the problem. Inspecting the search terms, retrieved sources, and final draft can reveal where the evidence disappeared. This module teaches how to turn that observation into a test and use it to choose the next improvement.</p>
+<section class="lesson" aria-labelledby="41-designing-evaluations"><h3 id="41-designing-evaluations"><span class="lesson-number">4.1</span> <span>Designing evaluations</span></h3>
+<p>Start with a working version and inspect a small set of realistic cases. Ng suggests that roughly 10–20 examples can be a useful first pass. If an invoice reader repeatedly confuses the issue date with the due date, label the due dates and measure how many it gets right. Add cases as experience reveals what the first set missed.</p>
+<p>Two questions determine the kind of eval you need. Can a fixed rule judge the result, or does it require interpretation? Does each input need its own reference answer, sometimes called <strong>ground truth</strong>?</p>
+<div class="table-container"><table>
+<thead>
+<tr class="header">
+<th scope="col">How the output is scored</th>
+<th scope="col">A reference for each case</th>
+<th scope="col">One standard across cases</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A fixed rule</td>
+<td>Compare the extracted due date with the verified date on that invoice.</td>
+<td>Count the words in a caption and check the shared length limit.</td>
+</tr>
+<tr class="even">
+<td>A model using criteria</td>
+<td>Compare a report with an expert’s list of topics that <em>this</em> report should cover.</td>
+<td>Score every chart with the same visual-clarity rubric.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Check that the metric agrees with informed human judgment. A length check can catch an overlong caption while saying nothing about how persuasive it is. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/pu5xbl/evaluations-%28evals%29" class="video-link" aria-label="Watch video 4.1 on DeepLearning.AI — Designing evaluations">Video 4.1</a></p>
+</section><section class="lesson" aria-labelledby="42-finding-the-step-worth-fixing"><h3 id="42-finding-the-step-worth-fixing"><span class="lesson-number">4.2</span> <span>Finding the step worth fixing</span></h3>
+<p>Collect runs with unsatisfactory final answers and inspect their traces. In the research agent, read the search terms, the results the search service returned, the sources selected, and the report. One recorded step within a trace is often called a <strong>span</strong>. Compare each step with what a competent person could have produced <strong>from the same input</strong>. A source selector can choose only among the candidates it receives.</p>
+<p>Make a simple tally with one row per failed run and a column for each suspected cause. Frequent failures with a plausible fix are good places to spend effort. If good queries repeatedly bring back weak sources, look at the search service and its settings. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/2ftglp/error-analysis-and-prioritizing-next-steps" class="video-link" aria-label="Watch video 4.2 on DeepLearning.AI — Finding the step worth fixing">Video 4.2</a></p>
+</section><section class="lesson" aria-labelledby="43-applying-error-analysis-to-invoices-and-email"><h3 id="43-applying-error-analysis-to-invoices-and-email"><span class="lesson-number">4.3</span> <span>Applying error analysis to invoices and email</span></h3>
+<p>For an incorrect invoice date, inspect the converted document first. If the due date disappeared during conversion, improve document reading. If both dates survived and the model chose the issue date, work on field extraction. The same final error can have either cause.</p>
+<p>Trace a bad customer email in the same way. Did the assistant request the wrong record? Was the record itself inaccurate? Did the writer misstate a correct result? A single failed case may have several contributing errors, so the percentages can add up to more than 100%. Also record the denominator. A share of <em>failed emails</em> answers a different question from a share of <em>all emails</em>. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/0kbds1/more-error-analysis-examples" class="video-link" aria-label="Watch video 4.3 on DeepLearning.AI — Applying error analysis to invoices and email">Video 4.3</a></p>
+</section><section class="lesson" aria-labelledby="44-testing-one-component-at-a-time"><h3 id="44-testing-one-component-at-a-time"><span class="lesson-number">4.4</span> <span>Testing one component at a time</span></h3>
+<p>If search is the problem, try a test that ends when search returns. For several questions, ask an expert to identify useful sources. Suppose one question has five known relevant sources. Search returns four items, three of which are on that list. Its <strong>precision</strong> is 3 out of 4, the share of returned items that are relevant. Its <strong>recall</strong> is 3 out of 5, the share of known relevant items found. The <strong>F1 score</strong> combines both measures and falls when either is poor.</p>
+<p>This shorter test makes small differences easier to see because drafting and editing cannot introduce variation. Once search improves, rerun the complete workflow. A better source list only helps the reader if the report actually uses it. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/fwxyds/component-level-evaluations" class="video-link" aria-label="Watch video 4.4 on DeepLearning.AI — Testing one component at a time">Video 4.4</a></p>
+</section><section class="lesson" aria-labelledby="45-matching-a-fix-to-the-failure"><h3 id="45-matching-a-fix-to-the-failure"><span class="lesson-number">4.5</span> <span>Matching a fix to the failure</span></h3>
+<p>For a retrieval problem, try changing the search date range, number of results, or search provider. In <strong>retrieval-augmented generation (RAG)</strong>, the system retrieves passages for the model to use when composing an answer. The size of each passage affects whether the model sees enough context. Judge candidate changes on the same cases.</p>
+<p>For a model step, the options are different. Clarify the instruction, give the model a worked example, try another model, or split an overloaded task into smaller decisions. The lecture uses redacting personal details to show how models differ in following instructions. Fine-tuning means training a model further on examples. It costs more effort and is an option when simpler changes leave a persistent, measured gap. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/ldf4ci/how-to-address-problems-you-identify" class="video-link" aria-label="Watch video 4.5 on DeepLearning.AI — Matching a fix to the failure">Video 4.5</a></p>
+</section><section class="lesson" aria-labelledby="46-reducing-waiting-time-and-cost"><h3 id="46-reducing-waiting-time-and-cost"><span class="lesson-number">4.6</span> <span>Reducing waiting time and cost</span></h3>
+<p><strong>Latency</strong> is how long the user waits. Track it separately from the cost of a run. A slow retrieval service can dominate elapsed time while a long final draft accounts for most of the bill. Timing each stage and estimating its charges tells you where changing the system would make a noticeable difference.</p>
+<p>Independent downloads can run together. A faster or smaller model may be adequate for extracting search terms, even if writing the report benefits from a more capable one. Model charges often depend on the amount of text sent and generated, measured in units called <strong>tokens</strong>. A search service may instead charge per request. Ng’s usual sequence is to establish acceptable output quality first, then optimize expensive or slow steps and rerun the quality checks. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/154qpa/latency,-cost-optimization" class="video-link" aria-label="Watch video 4.6 on DeepLearning.AI — Reducing waiting time and cost">Video 4.6</a></p>
+</section><section class="lesson" aria-labelledby="47-a-development-process-you-can-repeat"><h3 id="47-a-development-process-you-can-repeat"><span class="lesson-number">4.7</span> <span>A development process you can repeat</span></h3>
+<p>Build a first version that completes the task. Read its outputs and traces, turn recurring problems into end-to-end checks, and use error analysis to decide which component needs its own test. Move between these activities as the system matures. Early on, reading a handful of traces may teach you more than adding instrumentation everywhere.</p>
+<p>For the missing-paper example, record the omission, test whether search can retrieve the paper, and then check whether the revised report uses it appropriately. That last check reconnects the engineering change to the outcome the reader needed. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/hl2aj7/development-process-summary" class="video-link" aria-label="Watch video 4.7 on DeepLearning.AI — A development process you can repeat">Video 4.7</a></p>
+</section><aside class="practice" aria-label="Module activities"><p><strong>Practice and assessment.</strong> The research-workflow lab isolates the search step and measures the share of returned sources that come from preferred domains. A result from a trusted domain can still be irrelevant to the question, so inspect examples alongside the score. The module also includes a quiz. <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-04/">Module 4 transcript</a></p>
+</aside><a href="#course-map" class="return-link">Back to course map ↑</a></section>
+<section class="module" aria-labelledby="module-5-patterns-for-highly-autonomous-agents"><h2 id="module-5-patterns-for-highly-autonomous-agents"><span class="module-label">Module 5.</span> <span>Patterns for highly autonomous agents</span></h2>
+<p>Some requests arrive in too many forms for a developer to prescribe every step. Planning lets the model propose a route once it sees the request. Multi-agent collaboration gives parts of the work to specialists. These are separate choices. A team can follow a fixed sequence, and one agent can make a plan on its own.</p>
+<section class="lesson" aria-labelledby="51-planning-a-workflow"><h3 id="51-planning-a-workflow"><span class="lesson-number">5.1</span> <span>Planning a workflow</span></h3>
+<p>A shopper wants round sunglasses that are in stock and cost less than $100. To answer, a retail assistant needs product descriptions, inventory, and prices. The planner receives the goal and a list of available operations. It can narrow the catalogue by shape, check availability, and compare the prices of the remaining items. A request to return a purchase would need a different route.</p>
+<p>After planning, each step receives the information it needs from earlier steps. For instance, the stock lookup needs the identities of the products that matched the requested shape. Inspecting that handoff helps explain why a plausible-looking plan can still fail. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/jcl177/planning-workflows" class="video-link" aria-label="Watch video 5.1 on DeepLearning.AI — Planning a workflow">Video 5.1</a></p>
+</section><section class="lesson" aria-labelledby="52-making-a-plan-executable"><h3 id="52-making-a-plan-executable"><span class="lesson-number">5.2</span> <span>Making a plan executable</span></h3>
+<p>A person may understand “check the cheap ones next.” An application needs to know which operation to perform, what “the cheap ones” refers to, and what information to pass along. A structured plan records the step, its purpose, the tool, and the inputs in predictable places.</p>
+<p>The lecture uses <strong>JSON</strong> and also discusses <strong>XML</strong>, two formats for representing structured information. An executor can read a plan in either format and carry out its steps in sequence. A correctly formatted plan can still choose the wrong operation. Reviewing the proposed actions and inspecting the returned results test two different parts of the workflow. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/wr78er/creating-and-executing-llm-plans" class="video-link" aria-label="Watch video 5.2 on DeepLearning.AI — Making a plan executable">Video 5.2</a></p>
+</section><section class="lesson" aria-labelledby="53-expressing-a-plan-as-a-computation"><h3 id="53-expressing-a-plan-as-a-computation"><span class="lesson-number">5.3</span> <span>Expressing a plan as a computation</span></h3>
+<p>Imagine answering “Which month sold the most hot chocolate?” from a year of coffee transactions. With only small, single-purpose tools, an assistant might filter and total each month separately. With an execution environment, it can express the whole calculation together. Select the hot-chocolate sales, group them by month, count the purchases, and compare the totals.</p>
+<p>This approach is called <strong>code as action</strong>. It is especially useful for repeated or conditional operations on data. The course discusses research where it improved performance on the tasks tested. The answer still depends on choosing the right measure. Counting purchases answers a different question from adding up revenue. The execution environment also needs appropriately limited access. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/egr0a8/planning-with-code-execution" class="video-link" aria-label="Watch video 5.3 on DeepLearning.AI — Expressing a plan as a computation">Video 5.3</a> · <a href="https://proceedings.mlr.press/v235/wang24h.html">Study discussed in the lesson</a></p>
+</section><section class="lesson" aria-labelledby="54-dividing-work-among-agents"><h3 id="54-dividing-work-among-agents"><span class="lesson-number">5.4</span> <span>Dividing work among agents</span></h3>
+<p>A marketing team makes the idea concrete. A researcher investigates potential customers, a designer prepares visual material, and a writer combines the evidence and visuals into a brochure. Each <strong>agent</strong> has a role, instructions, and access to relevant tools. Several roles can use the same underlying model.</p>
+<p>The useful design decision is what each role hands to the next. The writer needs the actual findings and usable artwork to produce a brochure. A fixed sequence can handle a predictable job. A manager agent can also assign another round of research or design when the first handoff leaves a gap. A research role with a clearly defined output can serve more than one project. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/608l3n/multi-agentic-workflows" class="video-link" aria-label="Watch video 5.4 on DeepLearning.AI — Dividing work among agents">Video 5.4</a></p>
+</section><section class="lesson" aria-labelledby="55-choosing-who-communicates-with-whom"><h3 id="55-choosing-who-communicates-with-whom"><span class="lesson-number">5.5</span> <span>Choosing who communicates with whom</span></h3>
+<div class="table-container"><table>
+<thead>
+<tr class="header">
+<th scope="col">Communication pattern</th>
+<th scope="col">How work moves</th>
+<th scope="col">What to watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear</td>
+<td>A sequence of specialists passes work forward.</td>
+<td>Each handoff must include what the next role needs.</td>
+</tr>
+<tr class="even">
+<td>Manager and specialists</td>
+<td>One manager assigns tasks, receives results, and decides what happens next.</td>
+<td>The manager needs enough context to brief each specialist.</td>
+</tr>
+<tr class="odd">
+<td>Deeper hierarchy</td>
+<td>A specialist can delegate again, for example to a fact-checker.</td>
+<td>Each extra handoff adds another place where context can be lost.</td>
+</tr>
+<tr class="even">
+<td>All-to-all</td>
+<td>Agents can message one another directly.</td>
+<td>The path is less predictable, and reconstructing a decision can take more work.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Ng presents the linear and manager-led designs as common starting points. Use the communication needs of the task to choose between them. A standard brochure has a natural handoff between research and writing. A campaign with several rounds of revision may need someone to decide which specialist should act next. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/gymk4l/communication-patterns-for-multi-agent-systems" class="video-link" aria-label="Watch video 5.5 on DeepLearning.AI — Choosing who communicates with whom">Video 5.5</a></p>
+</section><section class="lesson" aria-labelledby="56-conclusion"><h3 id="56-conclusion"><span class="lesson-number">5.6</span> <span>Conclusion</span></h3>
+<p>Ng closes by returning to evals and error analysis as skills to keep using. Reflection gives an output another pass. Tools bring in observations and actions. Planning and specialist roles expand the range of requests a workflow can handle. Evidence from actual runs tells you which of those additions pays off.</p>
+<p>Revisit the research agent with one question. If its report misses an important finding, was the source absent from search, discarded during selection, or overlooked by the writer? The same symptom suggests three different fixes. Being able to tell them apart is a practical test of what you learned. <a href="https://learn.deeplearning.ai/courses/agentic-ai/lesson/qjhixk/conclusion" class="video-link" aria-label="Watch video 5.6 on DeepLearning.AI — Conclusion">Video 5.6</a></p>
+</section><aside class="practice" aria-label="Module activities"><p><strong>Practice, assessment, and reading.</strong> The customer-service lab explores a retail agent that handles inventory questions and transactions. The market-research lab follows work across a team of specialists. The final graded assignment combines a planner with research, writing, and editing roles to produce a report. The module also contains a quiz and an acknowledgments reading. <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-05/">Module 5 transcript</a></p>
+</aside><a href="#course-map" class="return-link">Back to course map ↑</a></section>
+<section class="reference" aria-labelledby="sources"><h2 id="sources">Sources</h2>
+<p>Andrew Ng teaches <em>Agentic AI</em> for DeepLearning.AI. The numbered video links open the publisher’s lessons. The English transcripts used for these notes are public transcriptions hosted by Linguista. The explanations and study questions on this page are written in original wording.</p>
+<div class="table-container"><table>
+<thead>
+<tr class="header">
+<th scope="col">Course material</th>
+<th scope="col">Where to find it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Syllabus and video order</td>
+<td><a href="https://www.deeplearning.ai/courses/agentic-ai/">DeepLearning.AI course</a> · <a href="https://www.coursera.org/learn/dlai-agentic-ai">DeepLearning.AI syllabus on Coursera</a></td>
+</tr>
+<tr class="even">
+<td>English video transcripts</td>
+<td><a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-01/?tab=insights">Module 1</a> · <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-02/?tab=insights">Module 2</a> · <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-03/?tab=insights">Module 3</a> · <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-04/">Module 4</a> · <a href="https://linguista.cn/library/courses/andrew-ng-agentic-ai/lec-05/">Module 5</a></td>
+</tr>
+<tr class="odd">
+<td>Instructor materials</td>
+<td><a href="https://community.deeplearning.ai/t/agentic-ai-lecture-notes/881566">Official lecture slide collection</a> · <a href="https://github.com/https-deeplearning-ai/agentic-ai-public">Course research agent</a></td>
+</tr>
+<tr class="even">
+<td>Andrew Ng on the design patterns</td>
+<td><a href="https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-2-reflection/">Reflection</a> · <a href="https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-3-tool-use/">Tool use</a> · <a href="https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-4-planning/">Planning</a> · <a href="https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-5-multi-agent-collaboration/">Multi-agent collaboration</a></td>
+</tr>
+<tr class="odd">
+<td>Companion descriptions of lab goals</td>
+<td><a href="https://davutemrah.github.io/GenAI_Repo/agentic-labs.html">Lab guide</a></td>
+</tr>
+</tbody>
+</table>
+</div></section></article>
+    </main>
+  </div>
+  <footer><div><a href="#agentic-ai">Back to top ↑</a><a href="https://github.com/sincerelyindra/sincerelyindra.github.io/blob/main/notes/agentic-ai/README.md">Markdown source</a></div></footer>
+</body>
+</html>
